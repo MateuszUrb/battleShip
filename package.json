@@ -1,17 +1,17 @@
 {
-       "name": "odin_battleship",
-       "version": "1.0.0",
-       "description": "",
-       "main": "index.js",
-       "scripts": {
-              "test": "jest"
-       },
-       "keywords": [],
-       "author": "",
-       "license": "ISC",
+       "name": "odin-battleship",
+       "private": true,
+       "version": "0.0.0",
        "type": "module",
+       "scripts": {
+              "dev": "vite",
+              "test": "jest",
+              "build": "vite build",
+              "preview": "vite preview"
+       },
        "devDependencies": {
               "@babel/preset-env": "^7.29.0",
-              "jest": "^30.2.0"
+              "jest": "^30.2.0",
+              "vite": "^7.3.1"
        }
 }

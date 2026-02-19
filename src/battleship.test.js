@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "@jest/globals";
-import { Ship, GameBoard } from "./index";
+import { Ship, GameBoard } from "./index.js";
 
 describe("Ship ", () => {
   let ship;
@@ -13,7 +13,7 @@ describe("Ship ", () => {
   it("when hit, increase hit hit count", () => {
     ship.hit();
 
-    expect(ship.hit_count).toBe(1);
+    expect(ship.hitCount).toBe(1);
   });
   it("return true if ship is sunk", () => {
     ship.hit();
@@ -93,7 +93,7 @@ describe("GameBoard", () => {
       gameboard.placeShip(ship, 2, 2, false);
       const result = gameboard.receiveAttack(2, 2);
       expect(result).toBe(true);
-      expect(ship.hit_count).toBe(1);
+      expect(ship.hitCount).toBe(1);
       expect(gameboard.attacks[2][2]).toBe("X");
     });
 

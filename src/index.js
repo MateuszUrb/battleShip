@@ -1,31 +1,27 @@
 export class Ship {
   constructor(length = 0) {
     this.length = length;
+    this.hitCount = 0;
   }
-
-  hit_count = 0;
 
   hit() {
-    this.hit_count++;
-  }
-  get hit_count() {
-    return this.hit_count;
+    this.hitCount++;
   }
   isSunk() {
-    return this.hit_count >= this.length;
+    return this.hitCount >= this.length;
   }
 }
 
 export class GameBoard {
   constructor(size = 10) {
-    this.size = size;
-    this.board = Array(size)
+    this.size = Math.min(size, 26);
+    this.board = Array(this.size)
       .fill()
-      .map(() => Array(size).fill(0));
+      .map(() => Array(this.size).fill(0));
 
-    this.attacks = Array(size)
+    this.attacks = Array(this.size)
       .fill()
-      .map(() => Array(size).fill(null));
+      .map(() => Array(this.size).fill(null));
     this.ships = [];
   }
 
@@ -44,7 +40,7 @@ export class GameBoard {
     this.ships.push(ship);
   }
   areAllShipsSunk() {
-	return this.ships.every(ship => ship.isSunk());
+    return this.ships.every((ship) => ship.isSunk());
   }
 
   receiveAttack(x, y) {
