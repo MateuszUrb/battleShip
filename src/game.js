@@ -1,6 +1,7 @@
 import { Ship } from "./index.js";
 import { ComputerPlayer, Player } from "./player.js";
 import { renderBoard, showMessage } from "./domManager.js";
+import { initShipPlacement } from "./shipPlacement.js";
 
 const messageID = "message";
 const playerBoardID = "player-board";
@@ -10,13 +11,6 @@ let gameStarted = false;
 let currentBoardSize = 10;
 let player;
 let computerPlayer;
-
-const defaultPlayerShips = [
-  { length: 4, x: 1, y: 0, isVertical: true },
-  { length: 3, x: 2, y: 0, isVertical: true },
-  { length: 3, x: 3, y: 0, isVertical: true },
-  { length: 2, x: 4, y: 0, isVertical: true },
-];
 
 const defaultComputerShips = [
   { length: 4, x: 1, y: 2, isVertical: false },
@@ -38,16 +32,10 @@ function initBoards() {
   player = new Player(currentBoardSize);
   computerPlayer = new ComputerPlayer(currentBoardSize);
 
-  placeShips(player.gameboard, defaultPlayerShips);
   placeShips(computerPlayer.gameboard, defaultComputerShips);
 
   renderBoard(playerBoardID, player.gameboard, true);
   renderBoard(computerBoardID, computerPlayer.gameboard);
-}
-
-function startGame() {
-  gameStarted = true;
-  showMessage(messageID, "Game started! Your turn.");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -77,10 +65,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   initBoards();
+
+  initShipPlacement({
+    player,
+    boardElementId: playerBoardID,
+    boardSize: currentBoardSize,
+    onAllShipsPlaced: () => {
+      showMessage(messageID, "All ships placed! Game ready.");
+      gameStarted = true;
+    },
+  });
 });
 
 document.getElementById(computerBoardID).addEventListener("click", (e) => {
-  if (!gameStarted) startGame();
+  if (!gameStarted) {
+    showMessage(messageID, "Place all ships first!");
+    return;
+  }
 
   if (
     !(e.target instanceof HTMLElement) ||

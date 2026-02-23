@@ -9,6 +9,7 @@ export function renderBoard(boardElementId, board, showShips = false) {
 
   const cornerLabel = document.createElement("div");
   cornerLabel.classList.add("label", "corner");
+  cornerLabel.textContent = "🛳";
   boardElement.appendChild(cornerLabel);
 
   for (let x = 0; x < size; x++) {
