@@ -13,7 +13,7 @@ export class Ship {
 }
 
 export class GameBoard {
-  constructor(size = 10) {
+  constructor(size) {
     this.size = Math.min(size, 26);
     this.board = Array(this.size)
       .fill()
@@ -80,7 +80,7 @@ export class GameBoard {
     }
     return true;
   }
-  printBoard() {
+  #printBoard() {
     console.log(
       this.board
         .map((row) => row.map((cell) => (cell ? 1 : 0)).join(" "))
