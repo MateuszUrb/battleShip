@@ -1,31 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Battleship Game</title>
-  <link rel="stylesheet" href="./src/styles.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Battleship Game</title>
+    <link rel="stylesheet" href="./src/styles.css" />
 
-  <script type="module" src="./src/game.js"></script>
-</head>
-<body>
-<div class="game-settings">
-  <label for="board-size">Enter Board size</label>
-  <input type="number" id="board-size" min="7" max="26" value="10">
-  <button id="update-board">Update</button>
-</div>
-  <div class="game-container">
-    <div class="boards-container">
-      <div class="board-container">
-        <h2>Your Board</h2>
-        <div class="board" id="player-board"></div>
-      </div>
-      <div class="board-container">
-        <h2>Computer Board</h2>
-        <div class="board" id="computer-board"></div>
+    <script type="module" src="./src/game.js"></script>
+  </head>
+  <body>
+    <h1 class="game-title">BattleShip</h1>
+    <div class="game-settings ship-settings" id="ship-panel">
+      <div class="ship-dock" id="ship-dock"></div>
+
+      <div class="board-setting">
+        <label for="board-size">Board size:</label>
+        <input type="number" id="board-size" min="7" max="26" value="10" />
+        <button id="update-board">Update</button>
       </div>
     </div>
-    <div class="message" id="message"></div>
-  </div>
-</body>
+
+    <main class="game-container">
+      <div class="boards-container">
+        <div class="board-container">
+          <h2>Your Fleet</h2>
+          <div class="board" id="player-board"></div>
+        </div>
+        <div class="board-container">
+          <h2>Opponent</h2>
+          <div class="board" id="computer-board"></div>
+        </div>
+      </div>
+
+      <dialog class="message" id="message"></dialog>
+    </main>
+  </body>
 </html>
