@@ -41,8 +41,23 @@ export function renderBoard(boardElementId, board, showShips = false) {
   }
 }
 
-export const showMessage = (messageElementId, message) => {
-  const messageElement = document.getElementById(messageElementId);
-  messageElement.textContent = message;
-  messageElement.style.visibility = message ? "visible" : "hidden";
+const createMessageShower = () => {
+  let timeoutId = null;
+
+  return (messageElementId, message) => {
+    const messageElement = document.getElementById(messageElementId);
+    if (messageElement instanceof HTMLDialogElement) {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+      messageElement.textContent = message;
+      messageElement.show();
+      timeoutId = setTimeout(() => {
+        messageElement.close();
+        timeoutId = null; // Reset the timeout ID
+      }, 1500);
+    }
+  };
 };
+
+export const showMessage = createMessageShower();

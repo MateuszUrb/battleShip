@@ -7,10 +7,51 @@ const messageID = "message";
 const playerBoardID = "player-board";
 const computerBoardID = "computer-board";
 
+const shipSettings = document.querySelector(".ship-settings");
+const shipPanel = document.getElementById("ship-panel");
+const firstBoardContainer = document.querySelector(
+  ".boards-container .board-container:first-child",
+);
+
+const boardSizeInput = document.getElementById("board-size");
+
+function updateFirstBoardAlignment() {
+  if (firstBoardContainer instanceof HTMLElement) {
+    if (shipPanel.classList.contains("active")) {
+      firstBoardContainer.style.marginLeft = "auto"; // push it to the right
+      firstBoardContainer.style.marginRight = "0";
+    } else {
+      firstBoardContainer.style.marginLeft = "0"; // reset
+    }
+  }
+}
+
 let gameStarted = false;
-let currentBoardSize = 10;
 let player;
 let computerPlayer;
+let currentBoardSize =
+  boardSizeInput instanceof HTMLInputElement ? +boardSizeInput.value : 10;
+
+function getPlayer() {
+  return player;
+}
+function getBoardSize() {
+  return currentBoardSize;
+}
+
+export function autoCloseDock() {
+  const dock = document.getElementById("ship-dock");
+
+  if (!dock || !shipSettings) return;
+
+  if (dock.childElementCount === 0) {
+    shipSettings.classList.remove("active");
+
+    setTimeout(() => {
+      shipSettings.style.display = "none";
+    }, 300);
+  }
+}
 
 const defaultComputerShips = [
   { length: 4, x: 1, y: 2, isVertical: false },
@@ -37,43 +78,61 @@ function initBoards() {
   renderBoard(playerBoardID, player.gameboard, true);
   renderBoard(computerBoardID, computerPlayer.gameboard);
 }
+initBoards();
+
+initShipPlacement({
+  getPlayer,
+  boardElementId: playerBoardID,
+  getBoardSize,
+  onAllShipsPlaced: () => {
+    showMessage(messageID, "All ships placed! Game ready.");
+    gameStarted = true;
+  },
+});
+
+shipSettings.addEventListener("click", (e) => {
+  const rect = shipSettings.getBoundingClientRect();
+  if (e instanceof MouseEvent) {
+    const isTabClick =
+      e.clientX > rect.right - 30 && e.clientX < rect.right + 30;
+
+    if (isTabClick) {
+      shipSettings.classList.toggle("active");
+      updateFirstBoardAlignment();
+    }
+  }
+});
 
 document.addEventListener("DOMContentLoaded", () => {
-  const boardSizeInput = document.getElementById("board-size");
   const updateBoardButton = document.getElementById("update-board");
 
   updateBoardButton.addEventListener("click", () => {
     if (gameStarted) {
       showMessage(messageID, "Cannot change board size during the game!");
+
       return;
     }
 
     if (boardSizeInput instanceof HTMLInputElement) {
-      const newSize = parseInt(boardSizeInput.value);
+      const newSize = +boardSizeInput.value;
       if (isNaN(newSize) || newSize < 7 || newSize > 26) {
         showMessage(messageID, "Board size must be between 7 and 26");
         return;
       }
 
       currentBoardSize = newSize;
+
       initBoards();
-      showMessage(
-        messageID,
-        `Board size set to ${currentBoardSize}. Click to start.`,
-      );
+      initShipPlacement({
+        getPlayer,
+        boardElementId: playerBoardID,
+        getBoardSize,
+        onAllShipsPlaced: () => {
+          showMessage(messageID, "All ships placed! Click Start.");
+        },
+      });
+      showMessage(messageID, `Board size set to ${currentBoardSize}. `);
     }
-  });
-
-  initBoards();
-
-  initShipPlacement({
-    player,
-    boardElementId: playerBoardID,
-    boardSize: currentBoardSize,
-    onAllShipsPlaced: () => {
-      showMessage(messageID, "All ships placed! Game ready.");
-      gameStarted = true;
-    },
   });
 });
 
